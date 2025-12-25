@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Comparison</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Model Comparison Tool</h1>
+            <p>Compare responses from Gemini, Claude, and OpenAI side-by-side</p>
+        </header>
+
+        <div class="input-section">
+            <form id="prompt-form">
+                <textarea 
+                    id="prompt-input" 
+                    placeholder="Enter your prompt here..."
+                    rows="4"
+                    required
+                ></textarea>
+                
+                <div class="file-upload-section">
+                    <label for="file-input" class="file-label">
+                        <span class="file-icon">📎</span>
+                        <span class="file-text">Attach File (Optional)</span>
+                        <input 
+                            type="file" 
+                            id="file-input" 
+                            name="file"
+                            accept="image/*,text/plain,text/csv,application/pdf"
+                            style="display: none;"
+                        />
+                    </label>
+                    <div id="file-info" class="file-info" style="display: none;">
+                        <span id="file-name"></span>
+                        <button type="button" id="remove-file" class="remove-file-btn">×</button>
+                    </div>
+                    <div id="file-preview" class="file-preview" style="display: none;">
+                        <img id="preview-image" alt="Preview" />
+                    </div>
+                </div>
+                
+                <button type="submit" id="submit-btn">
+                    <span class="btn-text">Compare Models</span>
+                    <span class="btn-loader" style="display: none;">⏳</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="results-container" id="results-container" style="display: none;">
+            <div class="legend" id="legend" style="display: none;">
+                <h3>Highlight Legend:</h3>
+                <div class="legend-items">
+                    <span class="legend-item">
+                        <span class="legend-color highlight-green"></span>
+                        <span>Appears in all 3 models</span>
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color highlight-yellow"></span>
+                        <span>Appears in 2 models</span>
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color highlight-red"></span>
+                        <span>Appears in 1 model</span>
+                    </span>
+                </div>
+            </div>
+            <div class="results-grid">
+                <!-- Gemini Column -->
+                <div class="result-column" id="gemini-column">
+                    <div class="column-header gemini-header">
+                        <h2>Gemini</h2>
+                        <div class="status-indicator" id="gemini-status">
+                            <span class="status-text">Waiting...</span>
+                        </div>
+                    </div>
+                    <div class="column-content" id="gemini-content">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+
+                <!-- Claude Column -->
+                <div class="result-column" id="claude-column">
+                    <div class="column-header claude-header">
+                        <h2>Claude</h2>
+                        <div class="status-indicator" id="claude-status">
+                            <span class="status-text">Waiting...</span>
+                        </div>
+                    </div>
+                    <div class="column-content" id="claude-content">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+
+                <!-- OpenAI Column -->
+                <div class="result-column" id="openai-column">
+                    <div class="column-header openai-header">
+                        <h2>OpenAI</h2>
+                        <div class="status-indicator" id="openai-status">
+                            <span class="status-text">Waiting...</span>
+                        </div>
+                    </div>
+                    <div class="column-content" id="openai-content">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
